@@ -17,9 +17,9 @@ target
 Thumbs.db
 
 # Environment & secrets (never commit real secrets)
-.env
-.env.*
-!.env.example
+# .env
+# .env.*
+# !.env.example
 
 # Logs & coverage
 *.log

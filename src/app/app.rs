@@ -1,5 +1,6 @@
 use std::error::Error;
 use std::net::SocketAddr;
+use std::sync::Arc;
 
 use crate::infras::Config;
 use crate::routers;
@@ -25,11 +26,13 @@ impl App {
 
         tracing::info!(
             env = %self.config.app_config.app_env,
+            name = %self.config.app_config.app_name,
+            version = %self.config.app_config.app_version,
             %addr,
             "starting HTTP server",
         );
 
-        let router = routers::build_router();
+        let router = routers::build_router(Arc::new(self.config.clone()));
 
         let listener = tokio::net::TcpListener::bind(addr).await?;
         axum::serve(listener, router).await?;

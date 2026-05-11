@@ -3,6 +3,8 @@ use serde::Deserialize;
 #[derive(Debug, Clone, Deserialize)]
 pub struct AppConfig {
     pub app_env: String,
+    pub app_name: String,
+    pub app_version: String,
     pub server_host: String,
     pub server_port: u16,
     pub db_host: String,

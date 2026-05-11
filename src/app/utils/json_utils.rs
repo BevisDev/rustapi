@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 use serde_json::Value;
 
 pub fn string_to_json(input: &str) -> Result<Value, serde_json::Error> {

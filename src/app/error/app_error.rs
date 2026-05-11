@@ -6,6 +6,7 @@ use axum::{
 use serde::Serialize;
 
 #[derive(Debug, thiserror::Error)]
+#[allow(dead_code)]
 pub enum AppError {
     #[error("{0}")]
     BadRequest(String),
@@ -18,6 +19,7 @@ pub enum AppError {
 }
 
 #[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
 struct ErrorBody {
     success: bool,
     message: String,
